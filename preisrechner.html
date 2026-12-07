@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preisrechner Korrektorat: Festpreis in 10 Sekunden | Feinzeile</title>
+<meta name="description" content="Festpreis für Abschlussarbeit, Bewerbung, Manuskript und Shop-Übersetzung: Umfang eingeben, Preis sehen, Anfrage per E-Mail. Rechnet im Browser, nichts wird gespeichert.">
+<meta name="theme-color" content="#0f1c44">
+<link rel="canonical" href="https://feinzeile.de/preisrechner.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.pr-form{display:grid;gap:1.25rem;max-width:36rem}
+.pr-form label,.pr-form legend{display:block;margin:0 0 .4rem;font-weight:600;color:var(--tinte)}
+.pr-form select,.pr-form input[type=text]{width:100%;min-height:3rem;padding:0 .9rem;font:inherit;font-size:1.0625rem;color:var(--text);background:#fff;border:1.5px solid var(--linie);border-radius:.6rem}
+.pr-form select:focus,.pr-form input[type=text]:focus{border-color:var(--blau);outline:3px solid rgba(39,71,214,.25)}
+.pr-form fieldset{border:0;margin:0;padding:0}
+.pr-radio{display:flex;gap:1.5rem}
+.pr-radio label{display:flex;align-items:center;gap:.5rem;margin:0;font-weight:500}
+.pr-radio input,.pr-check input{width:1.25rem;height:1.25rem}
+.pr-check{display:flex;align-items:center;gap:.6rem}
+.pr-check label{margin:0}
+.pr-klein{font-size:.9rem;color:var(--text-2)}
+.pr-ergebnis{margin-top:2rem;max-width:36rem}
+.pr-leer{color:var(--text-2)}
+.pr-karte{padding:1.5rem;background:#fff;border:1px solid var(--linie);border-left:5px solid var(--gelb);border-radius:.75rem}
+.pr-stufe{margin:0;font-weight:600;color:var(--text-2)}
+.pr-preis{margin:.25rem 0 1rem;font-size:3rem;line-height:1.05;font-weight:700;color:var(--tinte);letter-spacing:-.02em}
+.pr-preis span{font-size:1rem;font-weight:500;color:var(--text-2);letter-spacing:0}
+.pr-liste{margin:0 0 1.25rem;padding-left:1.1rem;display:grid;gap:.4rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der angezeigte Preis verbindlich?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner zeigt unsere Festpreise nach Umfang. Verbindlich ist das Angebot, das Sie nach Ihrer Anfrage in Textform erhalten. Maßgeblich ist dabei der tatsächliche Umfang Ihres Textes."}}, {"@type": "Question", "name": "Wie zähle ich Seiten?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Normseite hat 1.800 Zeichen inklusive Leerzeichen. In Word finden Sie die Zeichenzahl unter „Wörter zählen“. Teilen Sie sie durch 1.800."}}, {"@type": "Question", "name": "Wann und wie bezahle ich?", "acceptedAnswer": {"@type": "Answer", "text": "Vorab per Überweisung auf unsere Rechnung. Wir starten nach Zahlungseingang. Bei Manuskripten zahlen Sie je Paket."}}, {"@type": "Question", "name": "Fällt Umsatzsteuer an?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmer)."}}, {"@type": "Question", "name": "Was passiert mit meinen Eingaben?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner läuft in Ihrem Browser. Es wird nichts gesendet oder gespeichert. Erst wenn Sie den E-Mail-Knopf nutzen und die Mail selbst abschicken, erreicht uns Ihre Anfrage."}}, {"@type": "Question", "name": "Setzen Sie KI ein?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Wir nutzen KI-Werkzeuge bei der Prüfung und kontrollieren das Ergebnis abschließend. Auf Nachfrage nennen wir das gern ausführlich."}}]}</script>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav class="navi" aria-label="Hauptnavigation">
+    <a href="index.html#leistungen">Leistungen</a>
+    <a href="korrektorat-abschlussarbeit.html">Abschlussarbeit</a>
+    <a href="manuskript-korrektorat.html">Manuskript</a>
+    <a href="preisrechner.html" aria-current="page">Preisrechner</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+  <a class="knopf knopf-klein" href="mailto:hallo@feinzeile.de?subject=Anfrage">Anfrage senden</a>
+</div></header>
+
+<main id="inhalt">
+  <section class="buehne dunkel" aria-labelledby="start-titel"><div class="huelle">
+    <div>
+      <h1 id="start-titel">Preisrechner: Ihr Festpreis in 10 Sekunden</h1>
+      <p class="lead">Textart wählen, Umfang eingeben, Festpreis sehen. Mit einem Klick öffnet sich Ihre Anfrage, schon mit Umfang und Preis ausgefüllt.</p>
+      <ul class="haken">
+        <li>Festpreise, keine versteckten Kosten</li>
+        <li>Bezahlung vorab, Start nach Zahlungseingang</li>
+        <li>Rechnet in Ihrem Browser, nichts wird gespeichert</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="band band-nebel" aria-labelledby="rechner-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="rechner-titel">Festpreis berechnen</h2>
+    </div>
+    <noscript><p class="hinweis">Für den Preisrechner wird JavaScript benötigt. Alle Preise finden Sie auch auf den Seiten <a href="korrektorat-abschlussarbeit.html">Abschlussarbeit</a> und <a href="manuskript-korrektorat.html">Manuskript</a> oder per <a href="mailto:hallo@feinzeile.de?subject=Anfrage">E-Mail</a>.</p></noscript>
+    <form class="pr-form" onsubmit="return false" autocomplete="off">
+      <div>
+        <label for="pr-art">Textart</label>
+        <select id="pr-art">
+          <option value="abschluss">Abschlussarbeit (Haus-, Bachelor-, Masterarbeit)</option>
+          <option value="bewerbung">Bewerbung (Lebenslauf und Anschreiben)</option>
+          <option value="manuskript">Manuskript (Roman, Sachbuch)</option>
+          <option value="shop">Shop-Übersetzung (Englisch nach Deutsch)</option>
+        </select>
+      </div>
+      <fieldset id="pr-einheit-feld">
+        <legend>Umfang angeben in</legend>
+        <div class="pr-radio">
+          <label><input type="radio" name="pr-einheit" value="seiten" checked> Seiten</label>
+          <label><input type="radio" name="pr-einheit" value="woerter"> Wörtern</label>
+        </div>
+      </fieldset>
+      <div id="pr-menge-feld">
+        <label for="pr-menge">Umfang</label>
+        <input type="text" id="pr-menge" inputmode="numeric" placeholder="z. B. 30" aria-describedby="pr-menge-hilfe">
+        <p class="pr-klein" id="pr-menge-hilfe">Normseite = 1.800 Zeichen inklusive Leerzeichen. Bei Übersetzungen zählen die Wörter des englischen Ausgangstextes.</p>
+      </div>
+      <div>
+        <div class="pr-check">
+          <input type="checkbox" id="pr-express">
+          <label for="pr-express">Express</label>
+        </div>
+        <p class="pr-klein" id="pr-express-hinweis"></p>
+      </div>
+    </form>
+    <div id="pr-ergebnis" class="pr-ergebnis" aria-live="polite"></div>
+  </div></section>
+
+  <section class="band" aria-labelledby="preise-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="preise-titel">Mehr zu den Angeboten</h2>
+      <p>Leistungsumfang, Ablauf und Fragen finden Sie auf den Angebotsseiten.</p>
+    </div>
+    <p><a href="korrektorat-abschlussarbeit.html">Korrektorat für Abschlussarbeiten</a> · <a href="manuskript-korrektorat.html">Manuskript-Korrektorat</a> · <a href="bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a></p>
+    <p class="pr-klein">Endpreise, gemäß § 19 UStG keine Umsatzsteuer. Für Verbraucher gilt ein 14-tägiges Widerrufsrecht; Widerrufsbelehrung und Muster-Formular erhalten Sie mit dem Angebot. Keine Erfolgs- oder Notengarantie. Wir arbeiten mit KI-Unterstützung.</p>
+  </div></section>
+
+  <section class="band band-nebel" aria-labelledby="faq-titel"><div class="huelle zweispaltig">
+    <div>
+      <h2 class="titel" id="faq-titel">Häufige Fragen</h2>
+    </div>
+    <div class="fragen">
+      <details open>
+        <summary>Ist der angezeigte Preis verbindlich?</summary>
+        <p>Der Rechner zeigt unsere Festpreise nach Umfang. Verbindlich ist das Angebot, das Sie nach Ihrer Anfrage in Textform erhalten. Maßgeblich ist dabei der tatsächliche Umfang Ihres Textes.</p>
+      </details>
+      <details>
+        <summary>Wie zähle ich Seiten?</summary>
+        <p>Eine Normseite hat 1.800 Zeichen inklusive Leerzeichen. In Word finden Sie die Zeichenzahl unter „Wörter zählen“. Teilen Sie sie durch 1.800.</p>
+      </details>
+      <details>
+        <summary>Wann und wie bezahle ich?</summary>
+        <p>Vorab per Überweisung auf unsere Rechnung. Wir starten nach Zahlungseingang. Bei Manuskripten zahlen Sie je Paket.</p>
+      </details>
+      <details>
+        <summary>Fällt Umsatzsteuer an?</summary>
+        <p>Nein. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmer).</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meinen Eingaben?</summary>
+        <p>Der Rechner läuft in Ihrem Browser. Es wird nichts gesendet oder gespeichert. Erst wenn Sie den E-Mail-Knopf nutzen und die Mail selbst abschicken, erreicht uns Ihre Anfrage.</p>
+      </details>
+      <details>
+        <summary>Setzen Sie KI ein?</summary>
+        <p>Ja. Wir nutzen KI-Werkzeuge bei der Prüfung und kontrollieren das Ergebnis abschließend. Auf Nachfrage nennen wir das gern ausführlich.</p>
+      </details>
+    </div>
+  </div></section>
+</main>
+
+<footer class="fuss dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="mailto:hallo@feinzeile.de?subject=Anfrage">hallo@feinzeile.de</a></nav>
+  <nav aria-label="Weitere Angebote"><a href="index.html">Startseite</a><a href="korrektorat-abschlussarbeit.html">Korrektorat Abschlussarbeit</a><a href="manuskript-korrektorat.html">Manuskript-Korrektorat</a><a href="bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a><a href="preisrechner.html">Preisrechner</a></nav>
+  <p>&copy; 2026 Feinzeile. Festpreise, gemäß § 19 UStG ohne Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
+</div></footer>
+<script src="preisrechner.js"></script>
+</body>
+</html>
