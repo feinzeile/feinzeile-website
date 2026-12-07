@@ -95,11 +95,7 @@
     </div>
     <p id="danke" class="hinweis" role="status" hidden><strong>Danke, Ihre Anfrage ist eingegangen.</strong> Wir melden uns in der Regel innerhalb von 24 Stunden, ohne Gewähr. Bitte prüfen Sie auch Ihren Spam-Ordner.</p>
     <noscript><p class="hinweis">Ohne JavaScript wird der Preis nicht angezeigt. Das Formular funktioniert trotzdem. Die Preise finden Sie im <a href="preisrechner.html">Preisrechner</a>.</p></noscript>
-    <form id="bestellformular" action="https://formsubmit.co/hallo@feinzeile.de" method="POST" style="display:grid;gap:1rem;max-width:36rem">
-      <input type="hidden" name="_subject" value="Neue Bestellanfrage (Formular feinzeile.de)">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://feinzeile.de/probeseite.html#danke">
+    <form id="bestellformular" action="mailto:hallo@feinzeile.de?subject=Neue%20Bestellanfrage%20(Formular%20feinzeile.de)" method="POST" enctype="text/plain" style="display:grid;gap:1rem;max-width:36rem">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="Angezeigter Preis" id="bf-preis-feld" value="">
       <label>Leistung
@@ -124,8 +120,8 @@
       </label>
       <p class="pr-klein">Die Datei selbst senden Sie bitte nach unserer Antwort als Anhang per E-Mail. Hier wird keine Datei hochgeladen.</p>
       <label style="display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" name="Datenschutz akzeptiert" value="ja" required style="margin-top:.3rem">
-        <span>Ich habe den <a href="#datenschutz-hinweis">Datenschutzhinweis</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienstleister FormSubmit an Feinzeile übermittelt werden.</span></label>
-      <button class="knopf" type="submit">Unverbindlich anfragen</button>
+        <span>Ich habe den <a href="#datenschutz-hinweis">Datenschutzhinweis</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail an Feinzeile übermittelt werden.</span></label>
+      <button class="knopf" type="submit">Unverbindlich anfragen (öffnet Ihre E-Mail)</button>
     </form>
     <p class="pr-klein">Der angezeigte Preis ist ein Richtpreis nach Umfang. Verbindlich ist erst das Angebot, das Sie von uns in Textform erhalten. Endpreise, gemäß § 19 UStG keine Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
   </div></section>
@@ -134,7 +130,7 @@
     <div class="einleitung">
       <h2 class="titel" id="ds-titel">Datenschutzhinweis</h2>
     </div>
-    <p>Wenn Sie uns einen Text und Ihre E-Mail-Adresse senden, verarbeiten wir beides ausschließlich, um die Probekorrektur zu erstellen und Ihnen zu antworten (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahme auf Ihre Anfrage). Das Bestellformular übermittelt Ihre Angaben über den Dienst FormSubmit (formsubmit.co) als technischen Dienstleister per E-Mail an uns. Bitte senden Sie keine Texte mit sensiblen Daten Dritter. Kommt kein Auftrag zustande, löschen wir Text und Korrespondenz nach Abschluss der Anfrage. Ihre Rechte und die verantwortliche Stelle finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.</p>
+    <p>Wenn Sie uns einen Text und Ihre E-Mail-Adresse senden, verarbeiten wir beides ausschließlich, um die Probekorrektur zu erstellen und Ihnen zu antworten (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahme auf Ihre Anfrage). Das Bestellformular öffnet Ihr E-Mail-Programm mit Ihren Angaben; abgeschickt wird erst, wenn Sie die E-Mail senden. Bitte senden Sie keine Texte mit sensiblen Daten Dritter. Kommt kein Auftrag zustande, löschen wir Text und Korrespondenz nach Abschluss der Anfrage. Ihre Rechte und die verantwortliche Stelle finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.</p>
     <p>Hinweis: E-Mails sind ohne zusätzliche Verschlüsselung nicht gegen Mitlesen geschützt.</p>
   </div></section>
 
