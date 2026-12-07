@@ -254,3 +254,18 @@ a:hover{text-decoration-thickness:2px}
   .paket-inhalt{padding:1.5rem}
   .preis strong{font-size:2.375rem}
 }
+
+/* Handy-Menue ohne JavaScript (details/summary) */
+.mobilmenue{display:none}
+@media (max-width:52rem){
+  .mobilmenue{display:block;margin-left:auto;position:relative}
+  .kopf .mobilmenue ~ .knopf{margin-left:0}
+  .mobilmenue summary{list-style:none;cursor:pointer;color:#fff;font-weight:600;font-size:.9375rem;padding:.65rem 1rem;min-height:2.75rem;display:flex;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:.5rem}
+  .mobilmenue summary::-webkit-details-marker{display:none}
+  .mobilmenue nav{position:absolute;right:0;top:calc(100% + .6rem);z-index:30;display:flex;flex-direction:column;min-width:15rem;max-height:75vh;overflow:auto;background:var(--tinte-tief);border:1px solid rgba(255,255,255,.18);border-radius:.75rem;padding:.4rem;box-shadow:0 18px 40px -12px rgba(3,8,30,.7)}
+  .mobilmenue nav a{color:#fff;text-decoration:none;padding:.8rem .9rem;border-radius:.5rem;font-size:1rem}
+  .mobilmenue nav a:hover,.mobilmenue nav a:focus-visible{background:rgba(255,255,255,.1)}
+}
+@media (max-width:30rem){
+  .kopf .knopf{display:none}
+}
