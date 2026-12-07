@@ -21,6 +21,10 @@
 .anfrage .gotcha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .anfrage .klein{font-size:.9rem;color:var(--text-2);line-height:1.55}
 .anfrage .ausweg{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--linie)}
+.anfrage .festpreis{margin:1.25rem 0 0;padding:1rem 1.1rem;border:2px solid var(--tinte,#0f1c44);border-radius:.6rem;background:#f4f6fb}
+.anfrage .festpreis[hidden]{display:none}
+.anfrage .festpreis strong{display:block;font-size:1.25rem;color:var(--tinte,#0f1c44)}
+.anfrage .festpreis p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
 </style>
 </head>
 <body>
@@ -56,6 +60,10 @@
 <main id="inhalt" class="anfrage">
   <h1>Anfrage senden</h1>
   <p>Sagen Sie uns kurz, was Sie brauchen. Wir antworten in der Regel innerhalb von 24 Stunden per E-Mail mit einem verbindlichen Festpreis-Angebot, ohne Gewähr auf die Antwortzeit. Die Anfrage ist unverbindlich, bezahlt wird erst nach Ihrer Zusage auf Rechnung.</p>
+  <div class="festpreis" id="festpreis" hidden aria-live="polite">
+    <strong id="fp-titel"></strong>
+    <p id="fp-text"></p>
+  </div>
   <form action="https://formspree.io/f/mqpbaqlv" method="POST">
     <input type="hidden" name="_subject" value="Neue Anfrage über feinzeile.de">
     <input type="hidden" name="_next" value="https://feinzeile.de/danke.html">
@@ -89,6 +97,26 @@
   var l = new URLSearchParams(location.search).get('leistung');
   var f = document.getElementById('f-leistung');
   if (l && f && !f.value) { f.value = l.replace(/-/g, ' ').slice(0, 160); }
+  // Festpreis-Pakete: Schlüssel = ?leistung=… (Preis/Frist wie auf den Angebotsseiten)
+  var P = {
+    'bewerbungs-check': ['Bewerbungs-Check', '49 €', '48 Stunden'],
+    'bewerbungs-check-49-eur': ['Bewerbungs-Check', '49 €', '48 Stunden'],
+    'hausarbeit-59-eur': ['Korrektorat Hausarbeit (bis 15 Seiten)', '59 €', '48 Stunden'],
+    'hausarbeit-korrektorat-48-stunden': ['Korrektorat Hausarbeit (bis 15 Seiten)', '59 €', '48 Stunden'],
+    'hausarbeit-korrektorat-express': ['Korrektorat Hausarbeit (bis 15 Seiten)', '59 €', '48 Stunden'],
+    'website-149': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
+    'website-texte': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
+    'textcheck': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden']
+  };
+  var p = l && P[l.toLowerCase()];
+  var box = document.getElementById('festpreis');
+  if (p && box) {
+    document.getElementById('fp-titel').textContent = p[0] + ': Festpreis ' + p[1];
+    document.getElementById('fp-text').textContent =
+      'Ohne Umsatzsteuer nach § 19 UStG. Zahlung per Überweisung (100 % Vorkasse): Nach Ihrer Anfrage erhalten Sie per E-Mail die Rechnung mit IBAN und GiroCode. ' +
+      'Die Lieferzeit von ' + p[2] + ' beginnt mit Zahlungseingang und vollständigem Material. Eine Korrekturrunde ist inklusive.';
+    box.hidden = false;
+  }
 })();
 </script>
 </body>
