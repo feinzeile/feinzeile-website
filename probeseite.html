@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis-Probekorrektur: 1 Normseite kostenlos | Feinzeile</title>
+<meta name="description" content="Eine Normseite Ihres Textes kostenlos probe-korrigieren lassen: Rechtschreibung, Grammatik, Zeichensetzung. Per E-Mail, ohne Verpflichtung.">
+<meta name="theme-color" content="#0f1c44">
+<link rel="canonical" href="https://feinzeile.de/probeseite.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.lb-feld{width:100%;min-height:14rem;padding:1rem;font:inherit;font-size:1.0625rem;line-height:1.6;color:var(--text);background:#fff;border:1.5px solid var(--linie);border-radius:.75rem;resize:vertical}
+.lb-feld:focus{border-color:var(--blau);outline:3px solid rgba(39,71,214,.25)}
+.lb-label{display:block;margin:0 0 .5rem;font-weight:600;color:var(--tinte)}
+.lb-leiste{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem}
+.lb-leiste button{font:inherit;cursor:pointer;min-height:2.75rem;padding:0 1.1rem;border-radius:.5rem;border:1.5px solid var(--linie);background:#fff;color:var(--tinte);font-weight:600}
+.lb-leiste button:hover{border-color:var(--tinte)}
+#lb-zaehler{margin-left:auto;color:var(--text-2);font-size:.9375rem}
+.lb-ergebnis{margin-top:2rem}
+.lb-leer{color:var(--text-2)}
+.lb-kopf{display:grid;gap:1rem;align-items:center;padding:1.5rem;background:var(--tinte);color:#fff;border-radius:.875rem}
+@media(min-width:40rem){.lb-kopf{grid-template-columns:auto 1fr;gap:2rem}}
+.lb-flesch strong{display:block;font-size:3.5rem;line-height:1;color:var(--gelb);letter-spacing:-.03em}
+.lb-flesch span{display:block;margin-top:.35rem;font-weight:600}
+.lb-deutung{color:var(--hell)}
+.lb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1rem}
+@media(min-width:48rem){.lb-grid{grid-template-columns:repeat(4,1fr)}}
+.lb-kachel{padding:1rem;background:#fff;border:1px solid var(--linie);border-radius:.75rem}
+.lb-kachel strong{display:block;font-size:1.5rem;line-height:1.1;color:var(--tinte)}
+.lb-kachel span{display:block;margin-top:.3rem;font-size:.875rem;color:var(--text-2);line-height:1.35}
+.lb-block{margin-top:1.75rem}
+.lb-block h3{font-size:1.25rem;margin-bottom:.6rem;color:var(--tinte)}
+.lb-liste{display:grid;gap:.6rem}
+.lb-liste li{padding:.8rem 1rem;background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gelb);border-radius:.5rem;overflow-wrap:anywhere}
+.lb-satz{margin:0}
+.lb-satz mark{background:var(--gelb-hell);box-shadow:inset 0 -2px 0 var(--gelb);padding:0 .1em;color:inherit}
+.lb-tag{display:inline-block;margin-bottom:.35rem;padding:.1rem .55rem;border-radius:99px;background:var(--gelb-hell);color:var(--tinte);font-size:.8125rem;font-weight:700}
+.lb-tag-rot{background:#fde4e1;color:#8f1f17}
+.lb-ok{color:#1d6b3a;font-weight:600}
+.lb-mehr,.lb-hinweis{margin-top:.5rem;font-size:.875rem;color:var(--text-2)}
+.lb-hinweis{margin-top:1.5rem;max-width:52rem}
+.lb-cta{display:grid;gap:1.25rem}
+@media(min-width:48rem){.lb-cta{grid-template-columns:1fr 1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist eine Normseite?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 1.800 Zeichen inklusive Leerzeichen, grob eine halbe bis dreiviertel DIN-A4-Seite Fließtext. Längere Texte kürzen Sie bitte auf einen repräsentativen Abschnitt."}}, {"@type": "Question", "name": "Ist die Probe wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Für die Probekorrektur entstehen keine Kosten und keine Verpflichtung. Danach können Sie die Korrektur des gesamten Textes zum Festpreis beauftragen, müssen es aber nicht."}}, {"@type": "Question", "name": "Was bekomme ich zurück?", "acceptedAnswer": {"@type": "Answer", "text": "Ihren Abschnitt mit sichtbar markierten Änderungen (Rechtschreibung, Grammatik, Zeichensetzung) und kurzen Hinweisen. Wir arbeiten mit KI-Unterstützung."}}, {"@type": "Question", "name": "Wie lange dauert es?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel antworten wir innerhalb von 24 Stunden, ohne Gewähr."}}, {"@type": "Question", "name": "Was geschieht mit meinem Text?", "acceptedAnswer": {"@type": "Answer", "text": "Wir verwenden ihn nur für die Probekorrektur und löschen ihn nach Abschluss der Anfrage, sofern kein Auftrag zustande kommt. Details im Datenschutzhinweis und in der Datenschutzerklärung."}}]}</script>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav class="navi" aria-label="Hauptnavigation">
+    <a href="index.html#leistungen">Leistungen</a>
+    <a href="probeseite.html" aria-current="page">Gratis-Probe</a>
+    <a href="preisrechner.html">Preisrechner</a>
+    <a href="index.html#ablauf">Ablauf</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+  <a class="knopf knopf-klein" href="mailto:hallo@feinzeile.de?subject=Gratis-Probekorrektur&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20die%20kostenlose%20Probekorrektur%20%281%20Normseite%29%20nutzen.%0A%0ATextart%20%28z.%20B.%20Bewerbung%2C%20Abschlussarbeit%2C%20Webseite%29%3A%20%0ABitte%20auch%20beachten%3A%20%0A%0AMeinen%20Text%20%28max.%201%20Normseite%2C%20ca.%201.800%20Zeichen%29%20f%C3%BCge%20ich%20hier%20ein%3A%0A%0A%0AIch%20habe%20den%20Datenschutzhinweis%20unter%20https%3A//feinzeile.de/probeseite.html%20gelesen.%0A">Probe anfordern</a>
+</div></header>
+
+<main id="inhalt">
+  <section class="buehne dunkel" aria-labelledby="start-titel"><div class="huelle">
+    <div>
+      <h1 id="start-titel">Gratis-Probekorrektur: 1 Normseite kostenlos</h1>
+      <p class="lead">Schicken Sie uns einen Abschnitt Ihres Textes. Sie erhalten ihn korrigiert zurück, mit sichtbar markierten Änderungen, und entscheiden danach in Ruhe.</p>
+      <ul class="haken">
+        <li>Kostenlos und unverbindlich</li>
+        <li>Rechtschreibung, Grammatik, Zeichensetzung</li>
+        <li>Antwort in der Regel innerhalb von 24 Stunden</li>
+      </ul>
+      <p><a class="knopf" href="mailto:hallo@feinzeile.de?subject=Gratis-Probekorrektur&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20die%20kostenlose%20Probekorrektur%20%281%20Normseite%29%20nutzen.%0A%0ATextart%20%28z.%20B.%20Bewerbung%2C%20Abschlussarbeit%2C%20Webseite%29%3A%20%0ABitte%20auch%20beachten%3A%20%0A%0AMeinen%20Text%20%28max.%201%20Normseite%2C%20ca.%201.800%20Zeichen%29%20f%C3%BCge%20ich%20hier%20ein%3A%0A%0A%0AIch%20habe%20den%20Datenschutzhinweis%20unter%20https%3A//feinzeile.de/probeseite.html%20gelesen.%0A">Probekorrektur per E-Mail anfordern</a></p>
+    </div>
+  </div></section>
+
+  <section class="band band-nebel" aria-labelledby="ablauf-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="ablauf-titel">So geht es</h2>
+    </div>
+    <ol>
+      <li>Auf „Probekorrektur per E-Mail anfordern“ klicken. Ihr Mailprogramm öffnet eine vorbereitete Nachricht an hallo@feinzeile.de.</li>
+      <li>Einen Textabschnitt von maximal einer Normseite (ca. 1.800 Zeichen) einfügen und die Textart nennen.</li>
+      <li>Absenden. Sie erhalten die korrigierte Probe mit markierten Änderungen per E-Mail.</li>
+      <li>Gefällt Ihnen das Ergebnis, korrigieren wir den ganzen Text zum Festpreis. Den Preis ermitteln Sie im <a href="preisrechner.html">Preisrechner</a>. Eine Pflicht dazu besteht nicht.</li>
+    </ol>
+    <p>Die Probe gilt für einen Abschnitt je Person. Nicht enthalten sind inhaltliche Prüfung, rechtliche Beratung sowie Erfolgs- oder Notengarantien.</p>
+  </div></section>
+
+  <section id="datenschutz-hinweis" class="band" aria-labelledby="ds-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="ds-titel">Datenschutzhinweis</h2>
+    </div>
+    <p>Wenn Sie uns einen Text und Ihre E-Mail-Adresse senden, verarbeiten wir beides ausschließlich, um die Probekorrektur zu erstellen und Ihnen zu antworten (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahme auf Ihre Anfrage). Bitte senden Sie keine Texte mit sensiblen Daten Dritter. Kommt kein Auftrag zustande, löschen wir Text und Korrespondenz nach Abschluss der Anfrage. Ihre Rechte und die verantwortliche Stelle finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.</p>
+    <p>Hinweis: E-Mails sind ohne zusätzliche Verschlüsselung nicht gegen Mitlesen geschützt.</p>
+  </div></section>
+
+  <section class="band band-nebel" aria-labelledby="faq-titel"><div class="huelle zweispaltig">
+    <div>
+      <h2 class="titel" id="faq-titel">Häufige Fragen</h2>
+    </div>
+    <div class="fragen">
+      <details open>
+        <summary>Was ist eine Normseite?</summary>
+        <p>Etwa 1.800 Zeichen inklusive Leerzeichen, grob eine halbe bis dreiviertel DIN-A4-Seite Fließtext. Längere Texte kürzen Sie bitte auf einen repräsentativen Abschnitt.</p>
+      </details>
+      <details>
+        <summary>Ist die Probe wirklich kostenlos?</summary>
+        <p>Ja. Für die Probekorrektur entstehen keine Kosten und keine Verpflichtung. Danach können Sie die Korrektur des gesamten Textes zum Festpreis beauftragen, müssen es aber nicht.</p>
+      </details>
+      <details>
+        <summary>Was bekomme ich zurück?</summary>
+        <p>Ihren Abschnitt mit sichtbar markierten Änderungen (Rechtschreibung, Grammatik, Zeichensetzung) und kurzen Hinweisen. Wir arbeiten mit KI-Unterstützung.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert es?</summary>
+        <p>In der Regel antworten wir innerhalb von 24 Stunden, ohne Gewähr.</p>
+      </details>
+      <details>
+        <summary>Was geschieht mit meinem Text?</summary>
+        <p>Wir verwenden ihn nur für die Probekorrektur und löschen ihn nach Abschluss der Anfrage, sofern kein Auftrag zustande kommt. Details im Datenschutzhinweis und in der Datenschutzerklärung.</p>
+      </details>
+    </div>
+  </div></section>
+
+  <section class="kontakt band dunkel" aria-labelledby="cta-titel"><div class="huelle lb-cta">
+    <div>
+      <h2 class="titel" id="cta-titel">Jetzt Probe anfordern</h2>
+      <p>Endpreise bei Beauftragung, gemäß § 19 UStG keine Umsatzsteuer.</p>
+      <a class="mail-gross" href="mailto:hallo@feinzeile.de?subject=Gratis-Probekorrektur&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20die%20kostenlose%20Probekorrektur%20%281%20Normseite%29%20nutzen.%0A%0ATextart%20%28z.%20B.%20Bewerbung%2C%20Abschlussarbeit%2C%20Webseite%29%3A%20%0ABitte%20auch%20beachten%3A%20%0A%0AMeinen%20Text%20%28max.%201%20Normseite%2C%20ca.%201.800%20Zeichen%29%20f%C3%BCge%20ich%20hier%20ein%3A%0A%0A%0AIch%20habe%20den%20Datenschutzhinweis%20unter%20https%3A//feinzeile.de/probeseite.html%20gelesen.%0A">hallo@feinzeile.de</a>
+    </div>
+    <div class="direkt">
+      <a class="knopf" href="mailto:hallo@feinzeile.de?subject=Gratis-Probekorrektur&amp;body=Guten%20Tag%2C%0A%0Aich%20m%C3%B6chte%20die%20kostenlose%20Probekorrektur%20%281%20Normseite%29%20nutzen.%0A%0ATextart%20%28z.%20B.%20Bewerbung%2C%20Abschlussarbeit%2C%20Webseite%29%3A%20%0ABitte%20auch%20beachten%3A%20%0A%0AMeinen%20Text%20%28max.%201%20Normseite%2C%20ca.%201.800%20Zeichen%29%20f%C3%BCge%20ich%20hier%20ein%3A%0A%0A%0AIch%20habe%20den%20Datenschutzhinweis%20unter%20https%3A//feinzeile.de/probeseite.html%20gelesen.%0A">Probekorrektur anfordern</a>
+      <a class="knopf knopf-rahmen" href="preisrechner.html">Preis berechnen</a>
+    </div>
+  </div></section>
+</main>
+
+<footer class="fuss dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="mailto:hallo@feinzeile.de?subject=Anfrage">hallo@feinzeile.de</a></nav>
+  <nav aria-label="Weitere Angebote"><a href="index.html">Startseite</a><a href="preisrechner.html">Preisrechner</a><a href="bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a><a href="korrektorat-abschlussarbeit.html">Abschlussarbeit</a><a href="lesbarkeit-pruefen.html">Lesbarkeit prüfen</a></nav>
+  <p>&copy; 2026 Feinzeile. Festpreise, gemäß § 19 UStG ohne Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
+</div></footer>
+</body>
+</html>
