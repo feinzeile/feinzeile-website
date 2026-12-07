@@ -53,6 +53,7 @@
   <nav class="navi" aria-label="Hauptnavigation">
     <a href="index.html#leistungen">Leistungen</a>
     <a href="probeseite.html" aria-current="page">Gratis-Probe</a>
+    <a href="#bestellung">Bestellen</a>
     <a href="preisrechner.html">Preisrechner</a>
     <a href="index.html#ablauf">Ablauf</a>
     <a href="index.html#kontakt">Kontakt</a>
@@ -87,11 +88,53 @@
     <p>Die Probe gilt für einen Abschnitt je Person. Nicht enthalten sind inhaltliche Prüfung, rechtliche Beratung sowie Erfolgs- oder Notengarantien.</p>
   </div></section>
 
+  <section id="bestellung" class="band" aria-labelledby="bestell-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="bestell-titel">Direkt bestellen: Preis sofort sehen</h2>
+      <p>Ohne Konto. Leistung und Umfang wählen, der Preis erscheint sofort. Wir melden uns per E-Mail mit dem verbindlichen Angebot. Bezahlt wird erst danach per Überweisung auf unsere Rechnung. Auf dieser Seite werden keine Zahlungsdaten abgefragt.</p>
+    </div>
+    <p id="danke" class="hinweis" role="status" hidden><strong>Danke, Ihre Anfrage ist eingegangen.</strong> Wir melden uns in der Regel innerhalb von 24 Stunden, ohne Gewähr. Bitte prüfen Sie auch Ihren Spam-Ordner.</p>
+    <noscript><p class="hinweis">Ohne JavaScript wird der Preis nicht angezeigt. Das Formular funktioniert trotzdem. Die Preise finden Sie im <a href="preisrechner.html">Preisrechner</a>.</p></noscript>
+    <form id="bestellformular" action="https://formsubmit.co/hallo@feinzeile.de" method="POST" style="display:grid;gap:1rem;max-width:36rem">
+      <input type="hidden" name="_subject" value="Neue Bestellanfrage (Formular feinzeile.de)">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://feinzeile.de/probeseite.html#danke">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="Angezeigter Preis" id="bf-preis-feld" value="">
+      <label>Leistung
+        <select name="Leistung" id="bf-leistung" required>
+          <option value="K1">Text-Feinschliff K1 (Klappentext, Exposé, Text bis 1.200 Wörter)</option>
+          <option value="Korrektorat" selected>Korrektorat (Abschlussarbeit u. a.)</option>
+          <option value="Uebersetzung">Übersetzung Englisch nach Deutsch (Online-Shop)</option>
+        </select>
+      </label>
+      <label><span id="bf-menge-label">Umfang in Normseiten (1 Normseite = 1.800 Zeichen)</span>
+        <input type="number" name="Umfang" id="bf-menge" min="1" max="1000000" step="1" value="20" required inputmode="numeric">
+      </label>
+      <p id="bf-preis" aria-live="polite" style="font-size:1.5rem;font-weight:700;margin:0"></p>
+      <label>Gewünschter Termin (spätestens bis)
+        <input type="date" name="Termin" id="bf-termin">
+      </label>
+      <label>Ihre E-Mail-Adresse
+        <input type="email" name="E-Mail" required autocomplete="email">
+      </label>
+      <label>Hinweis zur Datei (Art, Format, Besonderheiten; optional)
+        <textarea name="Hinweis" rows="3" maxlength="1000" placeholder="z. B. Word-Datei, 25 Seiten, Zitierstil APA"></textarea>
+      </label>
+      <p class="pr-klein">Die Datei selbst senden Sie bitte nach unserer Antwort als Anhang per E-Mail. Hier wird keine Datei hochgeladen.</p>
+      <label style="display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" name="Datenschutz akzeptiert" value="ja" required style="margin-top:.3rem">
+        <span>Ich habe den <a href="#datenschutz-hinweis">Datenschutzhinweis</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienstleister FormSubmit an Feinzeile übermittelt werden.</span></label>
+      <button class="knopf" type="submit">Unverbindlich anfragen</button>
+    </form>
+    <p class="pr-klein">Der angezeigte Preis ist ein Richtpreis nach Umfang. Verbindlich ist erst das Angebot, das Sie von uns in Textform erhalten. Endpreise, gemäß § 19 UStG keine Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
+  </div></section>
+
   <section id="datenschutz-hinweis" class="band" aria-labelledby="ds-titel"><div class="huelle">
     <div class="einleitung">
       <h2 class="titel" id="ds-titel">Datenschutzhinweis</h2>
     </div>
-    <p>Wenn Sie uns einen Text und Ihre E-Mail-Adresse senden, verarbeiten wir beides ausschließlich, um die Probekorrektur zu erstellen und Ihnen zu antworten (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahme auf Ihre Anfrage). Bitte senden Sie keine Texte mit sensiblen Daten Dritter. Kommt kein Auftrag zustande, löschen wir Text und Korrespondenz nach Abschluss der Anfrage. Ihre Rechte und die verantwortliche Stelle finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.</p>
+    <p>Wenn Sie uns einen Text und Ihre E-Mail-Adresse senden, verarbeiten wir beides ausschließlich, um die Probekorrektur zu erstellen und Ihnen zu antworten (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahme auf Ihre Anfrage). Das Bestellformular übermittelt Ihre Angaben über den Dienst FormSubmit (formsubmit.co) als technischen Dienstleister per E-Mail an uns. Bitte senden Sie keine Texte mit sensiblen Daten Dritter. Kommt kein Auftrag zustande, löschen wir Text und Korrespondenz nach Abschluss der Anfrage. Ihre Rechte und die verantwortliche Stelle finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a> und im <a href="impressum.html">Impressum</a>.</p>
     <p>Hinweis: E-Mails sind ohne zusätzliche Verschlüsselung nicht gegen Mitlesen geschützt.</p>
   </div></section>
 
@@ -142,5 +185,28 @@
   <nav aria-label="Weitere Angebote"><a href="index.html">Startseite</a><a href="preisrechner.html">Preisrechner</a><a href="bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a><a href="korrektorat-abschlussarbeit.html">Abschlussarbeit</a><a href="lesbarkeit-pruefen.html">Lesbarkeit prüfen</a></nav>
   <p>&copy; 2026 Feinzeile. Festpreise, gemäß § 19 UStG ohne Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
 </div></footer>
+<script>
+(function () {
+  var f = document.getElementById('bestellformular');
+  if (!f) return;
+  var sel = document.getElementById('bf-leistung'), menge = document.getElementById('bf-menge');
+  var out = document.getElementById('bf-preis'), lab = document.getElementById('bf-menge-label');
+  var feld = document.getElementById('bf-preis-feld'), termin = document.getElementById('bf-termin');
+  termin.min = new Date().toISOString().slice(0, 10);
+  if (location.hash === '#danke') { document.getElementById('danke').hidden = false; f.hidden = true; }
+  function preis() {
+    var l = sel.value, n = parseInt(menge.value, 10), t;
+    if (l === 'K1') { lab.textContent = 'Umfang in Wörtern (bis 1.200)'; }
+    else if (l === 'Korrektorat') { lab.textContent = 'Umfang in Normseiten (1 Normseite = 1.800 Zeichen)'; }
+    else { lab.textContent = 'Umfang in Wörtern des englischen Ausgangstextes'; }
+    if (!(n >= 1)) { t = 'Bitte Umfang eingeben.'; }
+    else if (l === 'K1') { t = n <= 1200 ? 'Festpreis: 69 €' : 'Über 1.200 Wörter: Preis auf Anfrage'; }
+    else if (l === 'Korrektorat') { t = n <= 15 ? 'Festpreis: 59 €' : n <= 40 ? 'Festpreis: 119 €' : n <= 80 ? 'Festpreis: 219 €' : 'Über 80 Seiten: Preis auf Anfrage'; }
+    else { t = n <= 1000 ? 'Festpreis: 79 €' : n <= 2500 ? 'Festpreis: 149 €' : n <= 5000 ? 'Festpreis: 249 €' : 'Über 5.000 Wörter: Preis auf Anfrage'; }
+    out.textContent = t; feld.value = t;
+  }
+  sel.addEventListener('change', preis); menge.addEventListener('input', preis); preis();
+})();
+</script>
 </body>
 </html>
