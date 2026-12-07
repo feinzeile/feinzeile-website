@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anschreiben-Check: kostenlos prüfen, Floskeln und Satzlänge | Feinzeile</title>
+<meta name="description" content="Kostenloser Anschreiben-Check: Länge, Floskeln, Satzlänge, Passiv sowie Anrede und Grußformel. Läuft im Browser, Ihr Text wird nicht gesendet oder gespeichert.">
+<meta name="theme-color" content="#0f1c44">
+<link rel="canonical" href="https://feinzeile.de/anschreiben-check.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.lb-feld{width:100%;min-height:14rem;padding:1rem;font:inherit;font-size:1.0625rem;line-height:1.6;color:var(--text);background:#fff;border:1.5px solid var(--linie);border-radius:.75rem;resize:vertical}
+.lb-feld:focus{border-color:var(--blau);outline:3px solid rgba(39,71,214,.25)}
+.lb-label{display:block;margin:0 0 .5rem;font-weight:600;color:var(--tinte)}
+.lb-leiste{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem}
+.lb-leiste button{font:inherit;cursor:pointer;min-height:2.75rem;padding:0 1.1rem;border-radius:.5rem;border:1.5px solid var(--linie);background:#fff;color:var(--tinte);font-weight:600}
+.lb-leiste button:hover{border-color:var(--tinte)}
+#lb-zaehler{margin-left:auto;color:var(--text-2);font-size:.9375rem}
+.lb-ergebnis{margin-top:2rem}
+.lb-leer{color:var(--text-2)}
+.lb-kopf{display:grid;gap:1rem;align-items:center;padding:1.5rem;background:var(--tinte);color:#fff;border-radius:.875rem}
+@media(min-width:40rem){.lb-kopf{grid-template-columns:auto 1fr;gap:2rem}}
+.lb-flesch strong{display:block;font-size:3.5rem;line-height:1;color:var(--gelb);letter-spacing:-.03em}
+.lb-flesch span{display:block;margin-top:.35rem;font-weight:600}
+.lb-deutung{color:var(--hell)}
+.lb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1rem}
+@media(min-width:48rem){.lb-grid{grid-template-columns:repeat(4,1fr)}}
+.lb-kachel{padding:1rem;background:#fff;border:1px solid var(--linie);border-radius:.75rem}
+.lb-kachel strong{display:block;font-size:1.5rem;line-height:1.1;color:var(--tinte)}
+.lb-kachel span{display:block;margin-top:.3rem;font-size:.875rem;color:var(--text-2);line-height:1.35}
+.lb-block{margin-top:1.75rem}
+.lb-block h3{font-size:1.25rem;margin-bottom:.6rem;color:var(--tinte)}
+.lb-liste{display:grid;gap:.6rem}
+.lb-liste li{padding:.8rem 1rem;background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gelb);border-radius:.5rem;overflow-wrap:anywhere}
+.lb-satz{margin:0}
+.lb-satz mark{background:var(--gelb-hell);box-shadow:inset 0 -2px 0 var(--gelb);padding:0 .1em;color:inherit}
+.lb-tag{display:inline-block;margin-bottom:.35rem;padding:.1rem .55rem;border-radius:99px;background:var(--gelb-hell);color:var(--tinte);font-size:.8125rem;font-weight:700}
+.lb-tag-rot{background:#fde4e1;color:#8f1f17}
+.lb-ok{color:#1d6b3a;font-weight:600}
+.lb-mehr,.lb-hinweis{margin-top:.5rem;font-size:.875rem;color:var(--text-2)}
+.lb-hinweis{margin-top:1.5rem;max-width:52rem}
+.lb-cta{display:grid;gap:1.25rem}
+@media(min-width:48rem){.lb-cta{grid-template-columns:1fr 1fr}}
+
+.ac-checks{display:grid;gap:.6rem}
+.ac-checks li{padding:.8rem 1rem;background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gelb);border-radius:.5rem}
+.ac-checks li.ac-ok{border-left-color:#1d6b3a}
+.ac-checks li.ac-rot{border-left-color:#8f1f17}
+.ac-text{margin:.3rem 0 0}
+.ac-titel{color:var(--tinte)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was prüft der Anschreiben-Check?", "acceptedAnswer": {"@type": "Answer", "text": "Länge (Wörter), typische Bewerbungs-Floskeln, lange Sätze, mögliches Passiv sowie Anrede und Grußformel. Die Ergebnisse sind Faustregeln und Hinweise."}}, {"@type": "Question", "name": "Was passiert mit meinem Anschreiben?", "acceptedAnswer": {"@type": "Answer", "text": "Die Auswertung läuft vollständig in Ihrem Browser. Der Text wird weder an einen Server gesendet noch gespeichert."}}, {"@type": "Question", "name": "Ersetzt der Check eine Durchsicht durch einen Menschen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Rechtschreibung, Grammatik, Inhalt und Passung zur Stelle prüft das Werkzeug nicht. Dafür gibt es den Bewerbungs-Check mit persönlicher Durchsicht."}}, {"@type": "Question", "name": "Wie lang sollte ein Anschreiben sein?", "acceptedAnswer": {"@type": "Answer", "text": "Als Richtwert gelten etwa 200 bis 350 Wörter, also eine Seite. Entscheidend ist, dass alles Wichtige drinsteht und nichts überflüssig ist."}}]}</script>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav class="navi" aria-label="Hauptnavigation">
+    <a href="index.html#leistungen">Leistungen</a>
+    <a href="anschreiben-check.html" aria-current="page">Anschreiben-Check</a>
+    <a href="index.html#ablauf">Ablauf</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+  <a class="knopf knopf-klein" href="mailto:hallo@feinzeile.de?subject=Anfrage">Anfrage senden</a>
+</div></header>
+
+<main id="inhalt">
+  <section class="buehne dunkel" aria-labelledby="start-titel"><div class="huelle">
+    <div>
+      <h1 id="start-titel">Anschreiben-Check: kostenlos prüfen</h1>
+      <p class="lead">Anschreiben einfügen und sofort sehen: Länge, Floskeln, Satzlänge, Passiv sowie Anrede und Grußformel.</p>
+      <ul class="haken">
+        <li>Kostenlos, ohne Anmeldung</li>
+        <li>Läuft in Ihrem Browser: Ihr Text wird nicht gesendet und nicht gespeichert</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="band band-nebel" aria-labelledby="tool-titel"><div class="huelle">
+    <div class="einleitung">
+      <h2 class="titel" id="tool-titel">Ihr Anschreiben</h2>
+      <p>Fügen Sie Ihr Anschreiben ein. Die Auswertung aktualisiert sich beim Tippen.</p>
+    </div>
+    <noscript><p class="hinweis">Für den Anschreiben-Check wird JavaScript benötigt. Es werden keine Daten übertragen.</p></noscript>
+    <label for="lb-text" class="lb-label">Anschreiben (bis 20.000 Zeichen)</label>
+    <textarea id="lb-text" class="lb-feld" autocomplete="off" spellcheck="false" placeholder="Hier Anschreiben einfügen …"></textarea>
+    <div class="lb-leiste">
+      <button type="button" id="lb-beispiel">Beispieltext einfügen</button>
+      <button type="button" id="lb-leeren">Leeren</button>
+      <span id="lb-zaehler" aria-live="polite">0 Wörter</span>
+    </div>
+    <div id="lb-ergebnis" class="lb-ergebnis" aria-live="polite"></div>
+  </div></section>
+
+  <section id="bewerbungs-check" class="kontakt band dunkel" aria-labelledby="cta-titel"><div class="huelle lb-cta">
+    <div>
+      <h2 class="titel" id="cta-titel">Persönliche Durchsicht in 24 Stunden</h2>
+      <p>Der Check zeigt Muster. Ob Ihr Anschreiben überzeugt, sehen wir uns gern im Einzelnen an: Rechtschreibung, Grammatik, Ton und Aufbau, zum Festpreis. Keine Erfolgs- oder Einladungsgarantie.</p>
+      <p>Endpreise, gemäß § 19 UStG keine Umsatzsteuer. Bezahlung vorab.</p>
+      <a class="mail-gross" href="mailto:hallo@feinzeile.de?subject=Anfrage%20Bewerbungs-Check">hallo@feinzeile.de</a>
+    </div>
+    <div class="direkt">
+      <a class="knopf" href="bewerbungs-check.html">Bewerbungs-Check 49 €</a>
+      <a class="knopf knopf-rahmen" href="bewerbungs-check.html">Check Plus 79 € (mit Stellenanzeige)</a>
+      <a class="knopf knopf-rahmen" href="mailto:hallo@feinzeile.de?subject=Anfrage%20Bewerbungs-Check">Per E-Mail anfragen</a>
+    </div>
+  </div></section>
+
+  <section class="band" aria-labelledby="faq-titel"><div class="huelle zweispaltig">
+    <div>
+      <h2 class="titel" id="faq-titel">Häufige Fragen</h2>
+    </div>
+    <div class="fragen">
+      <details open>
+        <summary>Was prüft der Anschreiben-Check?</summary>
+        <p>Länge (Wörter), typische Bewerbungs-Floskeln, lange Sätze, mögliches Passiv sowie Anrede und Grußformel. Die Ergebnisse sind Faustregeln und Hinweise.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meinem Anschreiben?</summary>
+        <p>Die Auswertung läuft vollständig in Ihrem Browser. Der Text wird weder an einen Server gesendet noch gespeichert.</p>
+      </details>
+      <details>
+        <summary>Ersetzt der Check eine Durchsicht durch einen Menschen?</summary>
+        <p>Nein. Rechtschreibung, Grammatik, Inhalt und Passung zur Stelle prüft das Werkzeug nicht. Dafür gibt es den Bewerbungs-Check mit persönlicher Durchsicht.</p>
+      </details>
+      <details>
+        <summary>Wie lang sollte ein Anschreiben sein?</summary>
+        <p>Als Richtwert gelten etwa 200 bis 350 Wörter, also eine Seite. Entscheidend ist, dass alles Wichtige drinsteht und nichts überflüssig ist.</p>
+      </details>
+    </div>
+  </div></section>
+</main>
+
+<footer class="fuss dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="mailto:hallo@feinzeile.de?subject=Anfrage">hallo@feinzeile.de</a></nav>
+  <nav aria-label="Weitere Angebote"><a href="index.html">Startseite</a><a href="bewerbungs-check.html">Bewerbungs-Check</a><a href="anschreiben-check.html">Anschreiben-Check</a><a href="lesbarkeit-pruefen.html">Lesbarkeit prüfen</a><a href="bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a></nav>
+  <p>&copy; 2026 Feinzeile. Festpreise, gemäß § 19 UStG ohne Umsatzsteuer. Wir arbeiten mit KI-Unterstützung.</p>
+</div></footer>
+<script src="anschreiben.js"></script>
+</body>
+</html>
