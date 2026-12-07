@@ -24,9 +24,12 @@
     { name: 'Shop-Komplett', bis: 5000, preis: 24900, h: 48 }
   ];
   var BEWERBUNG_PREIS = 7900;
+  // K1 Text-Feinschliff (angebote/pakete.md): Klappentext, Exposé oder anderer deutscher Text bis 1.200 Wörter
+  var K1 = { bis: 1200, preis: 6900, h: 48 };
 
   var ARTEN = {
     abschluss: { label: 'Abschlussarbeit (Haus-, Bachelor-, Masterarbeit)', einheiten: ['seiten', 'woerter'], express: true },
+    klappentext: { label: 'Klappentext, Exposé oder kurzer Text (bis 1.200 Wörter)', einheiten: ['woerter'], express: false },
     bewerbung: { label: 'Bewerbung (Lebenslauf und Anschreiben)', einheiten: [], express: false },
     manuskript: { label: 'Manuskript (Roman, Sachbuch)', einheiten: ['seiten', 'woerter'], express: false },
     shop: { label: 'Shop-Übersetzung (Englisch nach Deutsch)', einheiten: ['woerter'], express: false }
@@ -113,6 +116,21 @@
       return r;
     }
 
+    if (art === 'klappentext') {
+      r.umfang = zahl(n) + ' Wörter';
+      if (n > K1.bis) {
+        r.anfrageOhnePreis = true;
+        r.stufe = 'über 1.200 Wörter';
+        r.hinweise = ['Über 1.200 Wörtern gilt der Festpreis nicht. Schreiben Sie uns kurz Umfang und Textart, dann sagen wir, was möglich ist.'];
+        return r;
+      }
+      r.preis = K1.preis;
+      r.stufe = 'Text-Feinschliff: bis 1.200 Wörter';
+      r.lieferzeit = K1.h + ' Stunden';
+      r.hinweise = ['Enthalten: Rechtschreibung, Grammatik, Stil und Verständlichkeit, Ihr Text mit nachvollziehbaren Änderungen plus saubere Endfassung, 1 Korrekturrunde.'];
+      return r;
+    }
+
     // Shop-Übersetzung, nur Wörter
     var s = null;
     for (var k = 0; k < SHOP.length; k++) { if (n <= SHOP[k].bis) { s = SHOP[k]; break; } }
@@ -144,6 +162,7 @@
       z.push('Express: ' + (r.express ? 'ja' : 'nein'));
       z.push('Festpreis laut Preisrechner: ' + euro(r.preis) + ' (' + r.stufe + ')');
     }
+    if (!r.anfrageOhnePreis) z.push('', 'Ich bestelle zu diesem Festpreis. Bitte senden Sie mir die Rechnung mit GiroCode (Vorkasse per Überweisung).');
     z.push('', 'Abgabetermin / Wunschtermin:', 'Ich bin: Privatperson / Unternehmen (bitte streichen):');
     if (r.art === 'abschluss') z.push('Zitierweise:');
     z.push('', '(Bitte noch keine Datei anhängen. Die Datei senden Sie nach unserem Angebot.)');
