@@ -144,6 +144,21 @@
     'website-texte': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
     'textcheck': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden']
   };
+  // Übergabe vom Preisrechner auf den Angebotsseiten: ?leistung=<art>&umfang=..&preis=..
+  var Q = new URLSearchParams(location.search);
+  var ART = { abschluss: 'Abschlussarbeit', klappentext: 'Klappentext, Exposé oder kurzer Text', bewerbung: 'Bewerbung (Lebenslauf und Anschreiben)', manuskript: 'Manuskript', shop: 'Shop-Übersetzung Englisch nach Deutsch' };
+  var uf = (Q.get('umfang') || '').slice(0, 120), pr = (Q.get('preis') || '').slice(0, 30), st = (Q.get('stufe') || '').slice(0, 120);
+  var quelle = (Q.get('quelle') || '').replace(/[^\w\-\/.]/g, '').slice(0, 120);
+  if (l && ART[l] && (uf || pr)) {
+    f.value = ART[l];
+    var zeile = ART[l] + (st ? ', ' + st : '') + (uf ? ', Umfang ' + uf : '') + (Q.get('express') === 'ja' ? ', Express' : '') +
+      (pr ? ', Festpreis laut Rechner ' + pr : ' (kein Festpreis-Paket, bitte Angebot)') + (quelle ? ' [Seite ' + quelle + ']' : '');
+    var fp = document.getElementById('f-festpreis'); if (fp) fp.value = zeile;
+    var nn = document.getElementById('f-nachricht');
+    if (nn && !nn.value) nn.value = 'Festpreis-Rechner: ' + zeile + '\n';
+    var hu = document.getElementById('f-uebernommen');
+    if (hu) { hu.hidden = false; hu.textContent = pr ? 'Übernommen: ' + ART[l] + ', ' + (uf || st) + ', ' + pr + ' Festpreis. Bitte E-Mail-Adresse eintragen und Anfrage senden.' : 'Umfang übernommen. Bitte E-Mail-Adresse eintragen und Anfrage senden.'; }
+  }
   var p = l && P[l.toLowerCase()];
   var box = document.getElementById('festpreis');
   if (p && box) {

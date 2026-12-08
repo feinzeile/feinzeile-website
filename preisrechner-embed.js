@@ -1,6 +1,6 @@
 /* Feinzeile: eingebetteter Preisrechner für Angebots- und Long-Tail-Seiten.
    Nutzt die Rechenlogik aus /preisrechner.js (window.Preisrechner), keine Netzwerkanfragen, keine Speicherung.
-   Fügt vor dem Seitenfuß einen Rechner ein; Knopf öffnet eine vorausgefüllte E-Mail (mailto). */
+   Fügt vor dem Seitenfuß einen Rechner ein; Knopf öffnet /anfrage.html mit vorausgefüllten Feldern. */
 (function () {
   'use strict';
   if (typeof document === 'undefined' || !window.Preisrechner) return;
@@ -79,9 +79,13 @@
       mk('li', null, 'Endpreis, gemäß § 19 UStG keine Umsatzsteuer.', ul);
     }
     r.hinweise.forEach(function (h) { mk('li', null, h, ul); });
-    var href = P.mailtoAus(r, eing) + encodeURIComponent('\r\n\r\nQuelle: ' + location.pathname);
+    var q = 'leistung=' + encodeURIComponent(r.art) + '&umfang=' + encodeURIComponent(r.umfang || '')
+      + '&preis=' + encodeURIComponent(r.anfrageOhnePreis ? '' : P.euro(r.preis))
+      + '&stufe=' + encodeURIComponent(r.stufe || '') + '&express=' + (r.express ? 'ja' : 'nein')
+      + '&quelle=' + encodeURIComponent(location.pathname);
+    var href = '/anfrage.html?' + q;
     mk('a', { 'class': 'pre-knopf', href: href }, r.anfrageOhnePreis ? 'Anfrage per E-Mail öffnen' : 'Jetzt zum Festpreis anfragen', erg);
-    mk('p', { 'class': 'pre-klein' }, 'Es öffnet sich Ihr E-Mail-Programm mit vorausgefülltem Text an hallo@feinzeile.de. Es wird nichts automatisch gesendet. Verbindlich ist das Angebot in Textform.', erg);
+    mk('p', { 'class': 'pre-klein' }, 'Sie kommen zum Anfrageformular, Umfang und Festpreis sind dort schon eingetragen. Gesendet wird erst, wenn Sie das Formular abschicken. Verbindlich ist das Angebot in Textform.', erg);
   }
   sel.addEventListener('change', aktualisieren);
   einh.addEventListener('change', aktualisieren);
