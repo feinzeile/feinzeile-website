@@ -171,6 +171,7 @@
     if (def.einheiten.length === 1) einheit.value = def.einheiten[0];
     if (!def.express) express.checked = false;
     last = null; erg.textContent = '';
+    $('f-uebernommen').hidden = true; // alte Übernahme-Meldung nicht stehen lassen, wenn sich der Rechner ändert
     if (hat && menge.value.trim() === '') { erg.hidden = true; return; }
     var r = R.berechne({ art: art.value, einheit: einheit.value, menge: menge.value, express: express.checked });
     erg.hidden = false;
