@@ -25,6 +25,16 @@
 .anfrage .festpreis[hidden]{display:none}
 .anfrage .festpreis strong{display:block;font-size:1.25rem;color:var(--tinte,#0f1c44)}
 .anfrage .festpreis p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
+.anfrage .rechner{margin:1.5rem 0 0;padding:1.1rem;border:1px solid #9aa4bd;border-radius:.6rem;background:#fff}
+.anfrage .rechner h2{font-size:1.2rem;margin:0 0 .25rem}
+.anfrage .rechner .zeile{display:grid;gap:.9rem;margin-top:.9rem}
+.anfrage .rechner select,.anfrage .rechner input[type=text]{font:inherit;font-weight:400;color:var(--text);padding:.8rem .9rem;min-height:3rem;border:1px solid #9aa4bd;border-radius:.5rem;background:#fff;width:100%;box-sizing:border-box}
+.anfrage .rechner .erg{margin-top:1rem;padding:.9rem 1rem;border-radius:.5rem;background:#f4f6fb}
+.anfrage .rechner .erg .preis{font-size:1.6rem;font-weight:700;color:var(--tinte,#0f1c44);margin:0}
+.anfrage .rechner .erg ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.5}
+.anfrage .rechner .erg .knopf{margin-top:.8rem;border:0;cursor:pointer}
+.anfrage .rechner [hidden]{display:none}
+.anfrage .uebernommen{margin:.4rem 0 0;font-weight:600;color:var(--tinte,#0f1c44)}
 </style>
 </head>
 <body>
@@ -59,7 +69,31 @@
 
 <main id="inhalt" class="anfrage">
   <h1>Anfrage senden</h1>
-  <p>Sagen Sie uns kurz, was Sie brauchen. Wir antworten in der Regel innerhalb von 24 Stunden per E-Mail mit einem verbindlichen Festpreis-Angebot, ohne Gewähr auf die Antwortzeit. Die Anfrage ist unverbindlich, bezahlt wird erst nach Ihrer Zusage auf Rechnung.</p>
+  <p>Sagen Sie uns kurz, was Sie brauchen. Wir antworten in der Regel innerhalb von 24 Stunden per E-Mail mit einem verbindlichen Festpreis-Angebot, ohne Gewähr auf die Antwortzeit. Die Anfrage ist unverbindlich. Bezahlt wird erst, wenn Sie die Rechnung erhalten haben (Vorkasse per Überweisung); vorher entstehen keine Kosten.</p>
+  <section class="rechner" id="rechner" aria-labelledby="rc-titel">
+    <h2 id="rc-titel">Festpreis sofort berechnen</h2>
+    <p class="klein">Leistung wählen, Umfang eingeben: Sie sehen Festpreis und Lieferzeit und übernehmen beides mit einem Klick in Ihre Anfrage. Die Berechnung läuft nur in Ihrem Browser.</p>
+    <noscript><p class="klein">Ohne JavaScript steht der Rechner nicht zur Verfügung. Nutzen Sie bitte das Formular unten, wir nennen Ihnen den Festpreis per E-Mail.</p></noscript>
+    <div class="zeile">
+      <label for="rc-art">Leistung
+        <select id="rc-art">
+          <option value="abschluss">Abschlussarbeit (Haus-, Bachelor-, Masterarbeit)</option>
+          <option value="klappentext">Kurzer Text bis 1.200 Wörter (Klappentext, Exposé u. a.)</option>
+          <option value="bewerbung">Bewerbung (Lebenslauf und Anschreiben)</option>
+          <option value="manuskript">Manuskript (Roman, Sachbuch)</option>
+          <option value="shop">Shop-Übersetzung (Englisch nach Deutsch)</option>
+        </select>
+      </label>
+      <label for="rc-einheit" id="rc-einheit-feld">Umfang angeben in
+        <select id="rc-einheit"><option value="seiten">Normseiten</option><option value="woerter">Wörtern</option></select>
+      </label>
+      <label for="rc-menge" id="rc-menge-feld">Umfang <small>(ganze Zahl; 1 Normseite = 1.800 Zeichen inkl. Leerzeichen)</small>
+        <input type="text" id="rc-menge" inputmode="numeric" placeholder="z. B. 30" autocomplete="off">
+      </label>
+      <label id="rc-express-feld"><span><input type="checkbox" id="rc-express"> Express (24 h, +30 %, nur bis 40 Seiten)</span></label>
+    </div>
+    <div class="erg" id="rc-erg" aria-live="polite" hidden></div>
+  </section>
   <div class="festpreis" id="festpreis" hidden aria-live="polite">
     <strong id="fp-titel"></strong>
     <p id="fp-text"></p>
@@ -67,6 +101,7 @@
   <form action="https://formspree.io/f/mqpbaqlv" method="POST">
     <input type="hidden" name="_subject" value="Neue Anfrage über feinzeile.de">
     <input type="hidden" name="_next" value="https://feinzeile.de/danke.html">
+    <input type="hidden" name="festpreis_rechner" id="f-festpreis" value="">
     <p class="gotcha" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
     <label for="f-name">Name <small>(optional)</small>
       <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120">
@@ -80,6 +115,7 @@
     <label for="f-nachricht">Nachricht <small>(Art des Textes, Umfang, gewünschter Termin)</small>
       <textarea id="f-nachricht" name="nachricht" required maxlength="3000"></textarea>
     </label>
+    <p class="uebernommen" id="f-uebernommen" hidden></p>
     <p class="klein">Bitte senden Sie hier keine besonders sensiblen Daten und noch keine Dateien; Unterlagen schicken wir uns nach unserer Antwort per E-Mail. Mit dem Absenden werden Ihre Angaben über den Formular-Dienst Formspree (USA) an uns übermittelt, siehe <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
     <button class="knopf" type="submit">Anfrage senden</button>
   </form>
@@ -117,6 +153,55 @@
       'Die Lieferzeit von ' + p[2] + ' beginnt mit Zahlungseingang und vollständigem Material. Eine Korrekturrunde ist inklusive.';
     box.hidden = false;
   }
+})();
+</script>
+
+<script src="/preisrechner.js"></script>
+<script>
+(function () {
+  var R = window.Preisrechner; if (!R) return;
+  var $ = function (i) { return document.getElementById(i); };
+  var art = $('rc-art'), einheit = $('rc-einheit'), menge = $('rc-menge'), express = $('rc-express'), erg = $('rc-erg');
+  var einheitFeld = $('rc-einheit-feld'), mengeFeld = $('rc-menge-feld'), expressFeld = $('rc-express-feld');
+  var last = null;
+  function add(p, tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; n.textContent = text; p.appendChild(n); return n; }
+  function calc() {
+    var def = R.ARTEN[art.value], hat = def.einheiten.length > 0;
+    mengeFeld.hidden = !hat; einheitFeld.hidden = def.einheiten.length < 2; expressFeld.hidden = !def.express;
+    if (def.einheiten.length === 1) einheit.value = def.einheiten[0];
+    if (!def.express) express.checked = false;
+    last = null; erg.textContent = '';
+    if (hat && menge.value.trim() === '') { erg.hidden = true; return; }
+    var r = R.berechne({ art: art.value, einheit: einheit.value, menge: menge.value, express: express.checked });
+    erg.hidden = false;
+    if (!r.ok) { add(erg, 'p', 'klein', r.fehler); return; }
+    last = r;
+    add(erg, 'p', 'klein', r.stufe);
+    if (!r.anfrageOhnePreis) add(erg, 'p', 'preis', R.euro(r.preis) + ' Festpreis' + (r.express ? ' inkl. Express' : ''));
+    var ul = add(erg, 'ul'); 
+    if (r.umfang) add(ul, 'li', null, 'Umfang: ' + r.umfang);
+    if (r.lieferzeit) add(ul, 'li', null, 'Lieferzeit: ' + r.lieferzeit + ', gerechnet ab vollständigem Material und Zahlungseingang');
+    if (!r.anfrageOhnePreis) { add(ul, 'li', null, 'Zahlung: Vorkasse per Überweisung, Start nach Zahlungseingang.'); add(ul, 'li', null, 'Endpreis, gemäß § 19 UStG keine Umsatzsteuer.'); }
+    (r.hinweise || []).forEach(function (h) { add(ul, 'li', null, h); });
+    var b = add(erg, 'button', 'knopf', r.anfrageOhnePreis ? 'Umfang in die Anfrage übernehmen' : 'Diesen Festpreis in die Anfrage übernehmen');
+    b.type = 'button'; b.addEventListener('click', uebernehmen);
+  }
+  function uebernehmen() {
+    if (!last) return;
+    var r = last, name = r.artLabel.split(' (')[0];
+    var zeile = r.anfrageOhnePreis ? 'Umfang laut Rechner: ' + r.umfang + ' (kein Festpreis-Paket, bitte Angebot)'
+      : name + ', ' + r.stufe + ', Umfang ' + r.umfang + ', Festpreis laut Rechner ' + R.euro(r.preis) + (r.express ? ' (Express)' : '') + ', Lieferzeit ' + r.lieferzeit;
+    $('f-leistung').value = name.slice(0, 160);
+    $('f-festpreis').value = zeile;
+    var n = $('f-nachricht'), pre = 'Festpreis-Rechner: ' + zeile + '\n';
+    n.value = n.value.replace(/^Festpreis-Rechner:.*\n?/, '');
+    n.value = pre + n.value;
+    var u = $('f-uebernommen'); u.hidden = false;
+    u.textContent = r.anfrageOhnePreis ? 'Umfang übernommen.' : 'Übernommen: ' + R.euro(r.preis) + ' Festpreis. Bitte E-Mail-Adresse eintragen und Anfrage senden.';
+    $('f-email').focus();
+  }
+  [art, einheit, menge, express].forEach(function (e) { e.addEventListener(e === menge ? 'input' : 'change', calc); });
+  calc();
 })();
 </script>
 </body>
