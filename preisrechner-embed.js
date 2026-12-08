@@ -39,7 +39,7 @@
   }
   var box = mk('section', { id: 'pre-box', 'aria-labelledby': 'pre-h' });
   mk('h2', { id: 'pre-h' }, 'Festpreis sofort berechnen', box);
-  mk('p', null, 'Umfang eingeben, Preis sehen, per E-Mail anfragen. Alles läuft in Ihrem Browser, es wird nichts gesendet.', box);
+  mk('p', null, 'Umfang eingeben, Festpreis sehen, mit einem Klick anfragen. Die Berechnung läuft in Ihrem Browser, gesendet wird erst mit Ihrem Anfrageformular.', box);
   var zeile = mk('div', { 'class': 'pre-zeile' }, null, box);
   var d1 = mk('div', null, null, zeile); mk('label', { 'for': 'pre-art2' }, 'Textart', d1);
   var sel = mk('select', { id: 'pre-art2' }, null, d1);
@@ -84,7 +84,7 @@
       + '&stufe=' + encodeURIComponent(r.stufe || '') + '&express=' + (r.express ? 'ja' : 'nein')
       + '&quelle=' + encodeURIComponent(location.pathname);
     var href = '/anfrage.html?' + q;
-    mk('a', { 'class': 'pre-knopf', href: href }, r.anfrageOhnePreis ? 'Anfrage per E-Mail öffnen' : 'Jetzt zum Festpreis anfragen', erg);
+    mk('a', { 'class': 'pre-knopf', href: href }, r.anfrageOhnePreis ? 'Zur Anfrage' : 'Jetzt zum Festpreis anfragen', erg);
     mk('p', { 'class': 'pre-klein' }, 'Sie kommen zum Anfrageformular, Umfang und Festpreis sind dort schon eingetragen. Gesendet wird erst, wenn Sie das Formular abschicken. Verbindlich ist das Angebot in Textform.', erg);
   }
   sel.addEventListener('change', aktualisieren);
