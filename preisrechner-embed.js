@@ -73,7 +73,7 @@
     }
     var ul = mk('ul', null, null, erg);
     if (r.umfang) mk('li', null, 'Umfang: ' + r.umfang, ul);
-    if (r.lieferzeit) mk('li', null, 'Lieferzeit: ' + r.lieferzeit + ', ab vollständigem Text und Zahlungseingang', ul);
+    if (r.lieferzeit) mk('li', null, 'Lieferzeit: ' + r.lieferzeit + (r.art === 'bewerbung' ? '' : ', ab vollständigem Text und Zahlungseingang'), ul);
     if (!r.anfrageOhnePreis) {
       mk('li', null, 'Zahlung: Vorkasse per Überweisung, Start nach Zahlungseingang.', ul);
       mk('li', null, 'Endpreis, gemäß § 19 UStG keine Umsatzsteuer.', ul);
