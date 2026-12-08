@@ -18,7 +18,7 @@
   }
   var art0 = standardArt(pfad);
 
-  var css = '#pre-box{max-width:44rem;margin:3rem auto;padding:1.5rem;background:#fff;border:1px solid #d8dce6;border-left:5px solid #f2c200;border-radius:.75rem;color:#1a1f36;font-family:inherit}' +
+  var css = '#pre-box [hidden]{display:none!important}#pre-box{max-width:44rem;margin:3rem auto;padding:1.5rem;background:#fff;border:1px solid #d8dce6;border-left:5px solid #f2c200;border-radius:.75rem;color:#1a1f36;font-family:inherit}' +
     '#pre-box h2{margin:0 0 .25rem;font-size:1.4rem}#pre-box p{margin:.25rem 0}' +
     '#pre-box .pre-zeile{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1rem 0}' +
     '#pre-box label{display:block;margin:0 0 .3rem;font-weight:600}' +
