@@ -49,7 +49,7 @@
 </main>
 <script>
 (function(){
-  var namen={'bewerbung-49':'Bewerbung zum Jahresstart (49 €)','korrektorat-15':'Korrektorat Abschlussarbeit bis 15 Normseiten (59 €)','korrektorat-40':'Korrektorat Abschlussarbeit bis 40 Normseiten (119 €)','uebersetzung-79':'Übersetzung Deutsch–Englisch bis 800 Wörter (79 €)','zeugnis-check-49':'Arbeitszeugnis-Check (49 €)','anschreiben-29':'Anschreiben-Check (29 €)','lebenslauf-39':'Lebenslauf-Korrektur (39 €)'};
+  var namen={'bewerbung-49':'Bewerbung zum Jahresstart (49 €)','korrektorat-15':'Korrektorat Abschlussarbeit bis 15 Normseiten (59 €)','korrektorat-40':'Korrektorat Abschlussarbeit bis 40 Normseiten (119 €)','uebersetzung-79':'Übersetzung Deutsch–Englisch bis 800 Wörter (79 €)','zeugnis-check-49':'Arbeitszeugnis-Check (49 €)','anschreiben-29':'Anschreiben-Check (29 €)','lebenslauf-39':'Lebenslauf-Korrektur (39 €)','jahresendmail-49':'Jahresend-Mail für Ihre Kundschaft, Express (49 €)'};
   var m=location.search.match(/[?&]paket=([a-z0-9-]+)/);
   if(m&&namen[m[1]]){document.getElementById('paketname').textContent=namen[m[1]];document.getElementById('f-paket').value=namen[m[1]];}
 })();
