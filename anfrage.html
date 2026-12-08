@@ -142,7 +142,10 @@
     'hausarbeit-korrektorat-express': ['Korrektorat Hausarbeit (bis 15 Seiten)', '59 €', '48 Stunden'],
     'website-149': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
     'website-texte': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
-    'textcheck': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden']
+    'textcheck': ['Website-/Profil-Textcheck mit Neufassung', '149 €', '72 Stunden'],
+    'bewerbungspaket-2027': ['Bewerbungs-Starterpaket 2027', '12,90 €', '', 1],
+    'abschlussarbeit-kit': ['Abschlussarbeit-Endspurt-Kit', '14 €', '', 1],
+    'expat-paket': ['Expat-Bewerbungspaket', '19 €', '', 1]
   };
   // Übergabe vom Preisrechner auf den Angebotsseiten: ?leistung=<art>&umfang=..&preis=..
   var Q = new URLSearchParams(location.search);
@@ -165,7 +168,8 @@
     document.getElementById('fp-titel').textContent = p[0] + ': Festpreis ' + p[1];
     document.getElementById('fp-text').textContent =
       'Ohne Umsatzsteuer nach § 19 UStG. Zahlung per Überweisung (100 % Vorkasse): Nach Ihrer Anfrage erhalten Sie per E-Mail die Rechnung mit IBAN und GiroCode. ' +
-      'Die Lieferzeit von ' + p[2] + ' beginnt mit Zahlungseingang und vollständigem Material. Eine Korrekturrunde ist inklusive.';
+      (p[3] ? 'Wir senden Ihnen die Dateien per E-Mail, sobald Ihre Zahlung eingegangen ist und Sie dem sofortigen Download zugestimmt haben.' :
+      'Die Lieferzeit von ' + p[2] + ' beginnt mit Zahlungseingang und vollständigem Material. Eine Korrekturrunde ist inklusive.');
     box.hidden = false;
   }
 })();
