@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zahlung erhalten: Material einreichen | Feinzeile</title>
+<meta name="theme-color" content="#0f1c44">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.bestell{max-width:44rem;margin:0 auto;padding:2.5rem var(--rand,1.25rem) 3.5rem}
+.bestell h1{font-size:clamp(1.75rem,5vw,2.4rem);line-height:1.2;margin:0 0 .75rem}
+.bestell form{display:grid;gap:1.1rem;margin-top:1rem}
+.bestell label{display:grid;gap:.35rem;font-weight:600;color:var(--tinte)}
+.bestell label small{font-weight:400;color:var(--text-2)}
+.bestell input[type=text],.bestell input[type=email],.bestell input[type=url],.bestell textarea{font:inherit;font-weight:400;color:var(--text);padding:.8rem .9rem;min-height:3rem;border:1px solid #9aa4bd;border-radius:.5rem;background:#fff}
+.bestell textarea{min-height:12rem;resize:vertical}
+.bestell .knopf{border:0;cursor:pointer;justify-self:start}
+.bestell .gotcha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bestell .klein{font-size:.9rem;color:var(--text-2);line-height:1.55}
+</style>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav class="navi" aria-label="Hauptnavigation"><a href="/index.html#leistungen">Leistungen</a><a href="/shop.html">Shop</a></nav>
+</div></header>
+<main id="inhalt" class="bestell">
+<h1>Danke für Ihre Buchung</h1>
+<p class="lead">Ihre Zahlung ist bei Stripe eingegangen. Reichen Sie jetzt Ihr Material ein. Die Lieferfrist beginnt, sobald uns Zahlung und vollständiges Material vorliegen.</p>
+<p>Gebuchtes Paket: <strong id="paketname">wird aus Ihrer Buchung übernommen</strong></p>
+
+<form action="https://formspree.io/f/mqpbaqlv" method="POST">
+  <input type="hidden" name="_subject" value="Material zur Buchung (bezahlt)">
+  <input type="hidden" name="leistung" id="f-paket" value="unbekannt">
+  <p class="gotcha" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+  <label for="g-email">E-Mail-Adresse (dieselbe wie bei der Zahlung)<input type="email" id="g-email" name="email" required autocomplete="email" maxlength="200"></label>
+  <label for="g-name">Name <small>(optional)</small><input type="text" id="g-name" name="name" autocomplete="name" maxlength="120"></label>
+  <label for="g-text">Ihr Text <small>(einfügen, bei Bewerbungen Anschreiben und Lebenslauf)</small><textarea id="g-text" name="text" maxlength="30000"></textarea></label>
+  <label for="g-link">Oder Download-Link zur Datei <small>(z. B. Cloud-Freigabe; alternativ per Mail mit Anhang an hallo@feinzeile.de)</small><input type="url" id="g-link" name="link" maxlength="500" placeholder="https://"></label>
+  <label for="g-hinweis">Hinweise <small>(Abgabetermin, Zitierweise, Wünsche, bei Bewerbungen die Stelle)</small><textarea id="g-hinweis" name="hinweise" maxlength="3000" style="min-height:6rem"></textarea></label>
+  <p class="klein">Bitte keine besonders sensiblen Daten (z. B. Geburtsdatum, Adresse, Foto, Gesundheitsangaben) mitsenden; bei Bewerbungen vorher entfernen. Mit dem Absenden werden Ihre Angaben über den Formular-Dienst Formspree (USA) an uns übermittelt, siehe <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+  <button class="knopf" type="submit">Material einreichen</button>
+</form>
+<p class="klein">Formular geht nicht? Schreiben Sie an <a href="mailto:hallo@feinzeile.de?subject=Material zur Buchung">hallo@feinzeile.de</a>, gern mit Anhang.</p>
+</main>
+<script>
+(function(){
+  var namen={'bewerbung-49':'Bewerbung zum Jahresstart (49 €)','korrektorat-15':'Korrektorat Abschlussarbeit bis 15 Normseiten (59 €)','korrektorat-40':'Korrektorat Abschlussarbeit bis 40 Normseiten (119 €)','uebersetzung-79':'Übersetzung Deutsch–Englisch bis 800 Wörter (79 €)'};
+  var m=location.search.match(/[?&]paket=([a-z0-9-]+)/);
+  if(m&&namen[m[1]]){document.getElementById('paketname').textContent=namen[m[1]];document.getElementById('f-paket').value=namen[m[1]];}
+})();
+</script>
+<footer class="fuss dunkel"><div class="huelle">
+  <a class="marke" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="mailto:hallo@feinzeile.de?subject=Anfrage">hallo@feinzeile.de</a></nav>
+  <p>&copy; 2026 Feinzeile</p>
+</div></footer>
+</body>
+</html>
