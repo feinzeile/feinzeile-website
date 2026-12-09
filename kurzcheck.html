@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis-Kurzcheck: 1 Absatz kostenlos korrigiert | Feinzeile</title>
+<meta name="description" content="Schicken Sie uns einen Absatz (bis 150 Wörter): Sie erhalten eine kostenlose Korrektur und ein Festpreis-Angebot fürs ganze Dokument. Unverbindlich.">
+<meta name="theme-color" content="#0f1c44">
+<link rel="canonical" href="https://feinzeile.de/kurzcheck.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.anfrage{max-width:40rem;margin:0 auto;padding:2.5rem var(--rand,1.25rem) 3.5rem}
+.anfrage h1{font-size:clamp(1.75rem,5vw,2.4rem);line-height:1.2;margin:0 0 .75rem}
+.anfrage form{display:grid;gap:1.1rem;margin-top:1.5rem}
+.anfrage label{display:grid;gap:.35rem;font-weight:600;color:var(--tinte)}
+.anfrage label small{font-weight:400;color:var(--text-2)}
+.anfrage input[type=text],.anfrage input[type=email],.anfrage textarea{font:inherit;font-weight:400;color:var(--text);padding:.8rem .9rem;min-height:3rem;border:1px solid #9aa4bd;border-radius:.5rem;background:#fff;width:100%;box-sizing:border-box}
+.anfrage textarea{min-height:9rem;resize:vertical}
+.anfrage .knopf{border:0;cursor:pointer;justify-self:start}
+.anfrage .gotcha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.anfrage .klein{font-size:.9rem;color:var(--text-2);line-height:1.55}
+.anfrage .ausweg{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--linie)}
+.anfrage .festpreis{margin:1.25rem 0 0;padding:1rem 1.1rem;border:2px solid var(--tinte,#0f1c44);border-radius:.6rem;background:#f4f6fb}
+.anfrage .festpreis[hidden]{display:none}
+.anfrage .festpreis strong{display:block;font-size:1.25rem;color:var(--tinte,#0f1c44)}
+.anfrage .festpreis p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
+.anfrage .rechner{margin:1.5rem 0 0;padding:1.1rem;border:1px solid #9aa4bd;border-radius:.6rem;background:#fff}
+.anfrage .rechner h2{font-size:1.2rem;margin:0 0 .25rem}
+.anfrage .rechner .zeile{display:grid;gap:.9rem;margin-top:.9rem}
+.anfrage .rechner select,.anfrage .rechner input[type=text]{font:inherit;font-weight:400;color:var(--text);padding:.8rem .9rem;min-height:3rem;border:1px solid #9aa4bd;border-radius:.5rem;background:#fff;width:100%;box-sizing:border-box}
+.anfrage .rechner .erg{margin-top:1rem;padding:.9rem 1rem;border-radius:.5rem;background:#f4f6fb}
+.anfrage .rechner .erg .preis{font-size:1.6rem;font-weight:700;color:var(--tinte,#0f1c44);margin:0}
+.anfrage .rechner .erg ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.5}
+.anfrage .rechner .erg .knopf{margin-top:.8rem;border:0;cursor:pointer}
+.anfrage .rechner [hidden]{display:none}
+.anfrage .uebernommen{margin:.4rem 0 0;font-weight:600;color:var(--tinte,#0f1c44)}
+.anfrage .einwilligung{display:flex;gap:.7rem;align-items:flex-start;font-weight:400}.anfrage .einwilligung input{margin-top:.3rem;width:1.2rem;height:1.2rem;flex:none}.anfrage .zaehler{font-size:.9rem;color:var(--text-2)}.anfrage .zaehler.zuviel{color:#a11;font-weight:600}.anfrage fieldset{border:1px solid #9aa4bd;border-radius:.5rem;padding:.7rem .9rem}.anfrage fieldset label{display:flex;gap:.6rem;font-weight:400;align-items:center}.anfrage .ablauf{padding-left:1.2rem;line-height:1.6}</style>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf dunkel"><div class="huelle">
+  <a class="marke" href="/index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav class="navi" aria-label="Hauptnavigation">
+    <a href="/index.html#leistungen">Leistungen</a>
+    <a href="/korrektorat-abschlussarbeit.html">Abschlussarbeit</a>
+    <a href="/manuskript-korrektorat.html">Manuskript</a>
+    <a href="/index.html#einstieg">Einstieg</a>
+    <a href="/lesbarkeit-pruefen.html">Lesbarkeit prüfen</a>
+    <a href="/probeseite.html">Gratis-Probe</a>
+    <a href="/preisrechner.html">Preisrechner</a>
+    <a href="/index.html#ablauf">Ablauf</a>
+    <a href="/index.html#fragen">Fragen</a>
+    <a href="/index.html#kontakt">Kontakt</a>
+  </nav>
+  <details class="mobilmenue"><summary>Menü</summary><nav aria-label="Menü"><a href="/index.html#leistungen">Leistungen</a>
+    <a href="/korrektorat-abschlussarbeit.html">Abschlussarbeit</a>
+    <a href="/manuskript-korrektorat.html">Manuskript</a>
+    <a href="/index.html#einstieg">Einstieg</a>
+    <a href="/lesbarkeit-pruefen.html">Lesbarkeit prüfen</a>
+    <a href="/probeseite.html">Gratis-Probe</a>
+    <a href="/preisrechner.html">Preisrechner</a>
+    <a href="/index.html#ablauf">Ablauf</a>
+    <a href="/index.html#fragen">Fragen</a>
+    <a href="/index.html#kontakt">Kontakt</a><a href="/anfrage.html">Anfrage senden</a></nav></details>
+  <a class="knopf knopf-klein" href="/anfrage.html?leistung=index">Anfrage senden</a>
+</div></header>
+
+<main id="inhalt" class="anfrage">
+  <h1>Gratis-Kurzcheck: ein Absatz kostenlos korrigiert</h1>
+  <p>Schicken Sie uns einen Absatz mit bis zu 150 Wörtern, zum Beispiel aus Ihrer Website, Ihrem Angebot, Ihrer Bewerbung oder Ihrer Arbeit. Sie erhalten per E-Mail:</p>
+  <ol class="ablauf">
+    <li>den Absatz korrigiert (Rechtschreibung, Grammatik, Zeichensetzung), mit kurzer Erklärung der Änderungen,</li>
+    <li>ein Festpreis-Angebot für Ihr gesamtes Dokument.</li>
+  </ol>
+  <p>Die Korrektur ist kostenlos und unverbindlich. Wir antworten in der Regel innerhalb von 24 Stunden, ohne Gewähr auf die Antwortzeit. Kosten entstehen nur, wenn Sie das Angebot annehmen und die Rechnung bezahlen.</p>
+  <form action="https://formspree.io/f/mqpbaqlv" method="POST" id="kc-form">
+    <input type="hidden" name="_subject" value="Gratis-Kurzcheck über feinzeile.de">
+    <input type="hidden" name="_next" value="https://feinzeile.de/danke.html">
+    <input type="hidden" name="leistung" value="kurzcheck">
+    <p class="gotcha" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+    <label for="kc-name">Name <small>(optional)</small>
+      <input type="text" id="kc-name" name="name" autocomplete="name" maxlength="120">
+    </label>
+    <label for="kc-email">Ihre E-Mail-Adresse
+      <input type="email" id="kc-email" name="email" required autocomplete="email" maxlength="200">
+    </label>
+    <fieldset>
+      <legend>Ich frage an als</legend>
+      <label><input type="radio" name="kundentyp" value="unternehmen" required> Unternehmen oder Selbstständige(r)</label>
+      <label><input type="radio" name="kundentyp" value="privat"> Privatperson</label>
+    </fieldset>
+    <label for="kc-umfang">Wie lang ist das ganze Dokument? <small>(grob, z. B. „3 Seiten“, „2.000 Wörter“, „Website mit 5 Unterseiten“)</small>
+      <input type="text" id="kc-umfang" name="umfang_gesamt" required maxlength="160">
+    </label>
+    <label for="kc-text">Ihr Absatz <small>(höchstens 150 Wörter)</small>
+      <textarea id="kc-text" name="absatz" required maxlength="1500"></textarea>
+    </label>
+    <p class="zaehler" id="kc-zaehler" aria-live="polite">0 von 150 Wörtern</p>
+    <label class="einwilligung" for="kc-einw">
+      <input type="checkbox" id="kc-einw" name="einwilligung" value="ja" required>
+      <span>Ich willige ein, dass Feinzeile meine E-Mail-Adresse und meinen Absatz verwendet, um mir die kostenlose Korrektur und ein Angebot per E-Mail zu schicken. Ich kann das jederzeit per E-Mail widerrufen. Es gilt die <a href="/datenschutz.html">Datenschutzerklärung</a>.</span>
+    </label>
+    <p class="klein">Bitte senden Sie keine besonders sensiblen Daten und keine Texte Dritter, an denen Sie keine Rechte haben. Mit dem Absenden werden Ihre Angaben über den Formular-Dienst Formspree (USA) an uns übermittelt. Die Korrektur entsteht mit KI-Unterstützung und wird vor dem Versand von uns geprüft.</p>
+    <button class="knopf" type="submit" id="kc-knopf">Kostenlos prüfen lassen</button>
+  </form>
+  <p class="klein ausweg">Das Formular geht nicht? Schreiben Sie uns direkt: <a href="mailto:hallo@feinzeile.de">hallo@feinzeile.de</a></p>
+  <p style="text-align:center;margin:1.5rem 1rem"><a class="knopf knopf-rahmen" href="/vorher-nachher.html">Vorher-Nachher-Beispiele ansehen (fiktive Beispieltexte)</a></p>
+</main>
+
+<footer class="fuss dunkel"><div class="huelle">
+  <a class="marke" href="/index.html"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="z-grund" width="28" height="28" rx="7"/><rect class="z-linie" x="7" y="7.5" width="14" height="2.5" rx="1.25"/><rect class="z-gelb" x="5.5" y="12" width="17" height="5" rx="1.25"/><rect class="z-linie" x="7" y="13.25" width="11" height="2.5" rx="1.25"/><rect class="z-linie" x="7" y="19" width="9" height="2.5" rx="1.25"/></svg>Feinzeile</a>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a href="/widerruf.html">Widerruf</a><a href="mailto:hallo@feinzeile.de?subject=Anfrage">hallo@feinzeile.de</a></nav>
+  <nav aria-label="Weitere Angebote"><a href="/vorher-nachher.html">Vorher-Nachher-Beispiele</a><a href="/muster-website-texte.html">Website-Texte 149 €: Muster</a><a href="/preisrechner.html">Preisrechner</a><a href="/manuskript-korrektorat.html">Manuskript-Korrektorat</a><a href="/korrektorat-abschlussarbeit.html">Korrektorat Abschlussarbeit</a><a href="/lesbarkeit-pruefen.html">Lesbarkeit prüfen</a><a href="/probeseite.html">Gratis-Probekorrektur</a><a href="/bewerbung-korrekturlesen-express.html">Bewerbung korrigieren</a><a href="/produktbeschreibungen-onlineshop.html">Produktbeschreibungen</a><a href="/website-texte-handwerk.html">Website-Texte Handwerk</a><a href="/jahreswechsel-texte.html">Jahreswechsel-Texte</a><a href="/uebersetzung-shop.html">Übersetzung für Shops</a><a href="/ratgeber/index.html">Ratgeber</a><a href="/etsy-produkttexte-korrigieren.html">Etsy-Produkttexte</a><a href="/bewerbungsanschreiben-korrigieren-lassen.html">Bewerbungsanschreiben korrigieren</a><a href="/bewerbungs-check">Bewerbungs-Check</a><a href="/bachelorarbeit-korrekturlesen-kosten.html">Bachelorarbeit korrekturlesen: Kosten</a><a href="/klappentext-expose-lektorat.html">Klappentext und Exposé lektorieren</a><a href="/shop-uebersetzung-englisch-deutsch.html">Shop-Übersetzung Englisch–Deutsch</a><a href="/hausarbeit-express.html">Hausarbeit Express</a><a href="/hausarbeit-korrektorat-express.html">Hausarbeit Korrektorat</a><a href="/masterarbeit-lektorat-express.html">Masterarbeit Lektorat</a><a href="/korrekturlesen-24-stunden.html">Korrekturlesen in 24 Stunden</a><a href="/anschreiben-check.html">Anschreiben-Check</a><a href="/lebenslauf-check.html">Lebenslauf-Check</a><a href="/bewerbungs-check.html">Bewerbungs-Check</a><a href="/bewerbung-pruefen-lassen.html">Bewerbung prüfen lassen</a><a href="/uebersetzung-shoptexte-englisch-deutsch.html">Shop-Texte übersetzen</a><a href="/bewerbung-korrigieren-lassen.html">Bewerbung korrigieren lassen</a><a href="/hausarbeit-korrektorat-48-stunden.html">Hausarbeit-Korrektorat in 48 Stunden</a><a href="/shoptexte-uebersetzen-englisch-deutsch.html">Shoptexte übersetzen</a><a href="/anschreiben-schreiben-lassen.html">Anschreiben schreiben lassen</a><a href="/produktbeschreibungen-schreiben-lassen.html">Produktbeschreibungen schreiben lassen</a><a href="/website-texte-korrektur.html">Website-Texte Korrektur</a><a href="/newsletter-schreiben-lassen.html">Newsletter schreiben lassen</a><a href="/ueber-uns-text-schreiben-lassen.html">Über-uns-Text schreiben lassen</a><a href="/amazon-bulletpoints-schreiben-lassen.html">Bulletpoints schreiben lassen</a><a href="/blogartikel-schreiben-lassen.html">Blogartikel schreiben lassen</a><a href="/bestellen.html">Alle Pakete bestellen</a><a href="/neujahrsgruss-geschaeftskunden-schreiben-lassen.html">Neujahrsgruß für Kunden schreiben lassen</a><a href="/jahresrueckblick-text-schreiben-lassen.html">Jahresrückblick schreiben lassen</a><a href="/bewerbung-2027-korrigieren-lassen.html">Bewerbung 2027 korrigieren lassen</a><a href="/motivationsschreiben-korrigieren-lassen.html">Motivationsschreiben korrigieren lassen</a><a href="/bachelorarbeit-korrektorat-express.html">Bachelorarbeit Korrektorat Express</a><a href="/website-uebersetzen-deutsch-englisch.html">Website übersetzen Deutsch-Englisch</a></nav>
+  <p>&copy; 2026 Feinzeile</p>
+</div></footer>
+<script>
+(function () {
+  var t = document.getElementById('kc-text'), z = document.getElementById('kc-zaehler');
+  var form = document.getElementById('kc-form'), knopf = document.getElementById('kc-knopf');
+  function n() { var s = t.value.trim(); return s ? s.split(/\s+/).length : 0; }
+  function upd() {
+    var c = n(), zu = c > 150;
+    z.textContent = c + ' von 150 Wörtern' + (zu ? ': bitte kürzen' : '');
+    z.className = 'zaehler' + (zu ? ' zuviel' : '');
+    t.setCustomValidity(zu ? 'Bitte höchstens 150 Wörter eintragen.' : '');
+  }
+  t.addEventListener('input', upd); upd();
+  // Formspree ignoriert _next im kostenlosen Tarif: Absenden per fetch, danach Weiterleitung auf /danke.html.
+  // Ohne JS oder bei Fehler läuft das normale Formular-POST weiter (Wortgrenze wird dann bei der Antwort geprüft).
+  if (!window.fetch || !window.FormData) return;
+  var fallback = false;
+  form.addEventListener('submit', function (e) {
+    if (fallback || !form.checkValidity()) return;
+    e.preventDefault();
+    knopf.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (r.ok) { location.href = '/danke.html'; return; } throw new Error('status ' + r.status); })
+      .catch(function () { knopf.disabled = false; fallback = true; form.submit(); });
+  });
+})();
+</script>
+</body>
+</html>
