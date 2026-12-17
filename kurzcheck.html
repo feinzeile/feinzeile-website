@@ -79,6 +79,8 @@
     <input type="hidden" name="_subject" value="Gratis-Kurzcheck über feinzeile.de">
     <input type="hidden" name="_next" value="https://feinzeile.de/danke.html">
     <input type="hidden" name="leistung" value="kurzcheck">
+    <input type="hidden" name="quelle" id="kc-quelle" value="kurzcheck-direkt">
+    <input type="hidden" name="typ" id="kc-typ" value="">
     <p class="gotcha" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
     <label for="kc-name">Name <small>(optional)</small>
       <input type="text" id="kc-name" name="name" autocomplete="name" maxlength="120">
@@ -117,6 +119,13 @@
 </div></footer>
 <script>
 (function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    var q = (p.get('quelle') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+    var ty = (p.get('typ') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+    if (q) document.getElementById('kc-quelle').value = q;
+    if (ty) document.getElementById('kc-typ').value = ty;
+  } catch (e) {}
   var t = document.getElementById('kc-text'), z = document.getElementById('kc-zaehler');
   var form = document.getElementById('kc-form'), knopf = document.getElementById('kc-knopf');
   function n() { var s = t.value.trim(); return s ? s.split(/\s+/).length : 0; }
